@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fetchengine
+  namespace: ${namespace}
+spec:
+  type: LoadBalancer
+  selector:
+    app: fetchengine
+  ports:
+    - protocol: TCP
+      port: ${container_port}
+      targetPort: ${target_port} 
