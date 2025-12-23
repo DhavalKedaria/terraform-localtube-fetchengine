@@ -33,3 +33,14 @@ module "localtube" {
   target_port    = 5000
   image_pullpolicy = "Never"
 }
+
+module "audiofixerapp"{
+  source = "./modules/audiofixerapp"
+  app_name = "audiofixerapp"
+  image_name = "audiofixerapp:latest"
+  replicas = 1
+  container_port = 1800
+  namespace = "default"
+  image_pullpolicy = "Never"
+  target_port = 1800
+}
